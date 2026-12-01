@@ -1,6 +1,6 @@
 name = "mizchi/svg"
 
-version = "0.2.3"
+version = "0.2.4"
 
 description = "Standalone SVG scene graph and renderer"
 
