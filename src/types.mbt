@@ -66,6 +66,7 @@ pub(all) struct ViewBox {
 
 ///|
 /// preserveAspectRatio alignment values
+#derive(Debug, Eq)
 pub(all) enum Align {
   None // No forced uniform scaling
   XMinYMin
@@ -77,14 +78,15 @@ pub(all) enum Align {
   XMinYMax
   XMidYMax
   XMaxYMax
-} derive(Debug, Eq)
+}
 
 ///|
 /// preserveAspectRatio meet/slice
+#derive(Debug, Eq)
 pub(all) enum MeetOrSlice {
   Meet // Scale to fit entirely (default)
   Slice // Scale to cover entirely
-} derive(Debug, Eq)
+}
 
 ///|
 /// Complete preserveAspectRatio setting
@@ -160,6 +162,7 @@ fn get_alignment_factors(align : Align) -> (Double, Double) {
 
 ///|
 /// SVG path commands (full SVG 1.1 spec)
+#derive(Debug)
 pub(all) enum PathCommand {
   // Absolute commands
   MoveTo(Double, Double) // M x y
@@ -182,10 +185,11 @@ pub(all) enum PathCommand {
   QuadraticCurveToRel(Double, Double, Double, Double) // q dx1 dy1 dx dy
   SmoothQuadraticCurveToRel(Double, Double) // t dx dy
   ArcToRel(Double, Double, Double, Bool, Bool, Double, Double) // a rx ry rotation large-arc sweep dx dy
-} derive(Debug)
+}
 
 ///|
 /// SVG shape primitives
+#derive(Debug)
 pub(all) enum Shape {
   Rect(
     x~ : Double,
@@ -210,7 +214,7 @@ pub(all) enum Shape {
     href~ : String
   )
   Group // Container for children
-} derive(Debug)
+}
 
 ///|
 /// Gradient stop (position 0.0-1.0 and color)
@@ -355,11 +359,12 @@ pub fn LinearGradient::color_at(self : LinearGradient, t : Double) -> Color {
 
 ///|
 /// How gradient extends beyond its bounds
+#derive(Debug, Eq)
 pub(all) enum SpreadMethod {
   Pad // Extend with end colors (default)
   Repeat // Repeat pattern
   Reflect // Mirror pattern
-} derive(Debug, Eq)
+}
 
 ///|
 /// Build a lookup table for fast gradient color sampling
@@ -390,10 +395,11 @@ pub fn lut_color_at(lut : Array[Color], t : Double) -> Color {
 
 ///|
 /// Gradient units coordinate space
+#derive(Debug, Eq)
 pub(all) enum GradientUnits {
   UserSpaceOnUse
   ObjectBoundingBox
-} derive(Debug, Eq)
+}
 
 ///|
 /// Paint style (fill or stroke)
@@ -440,25 +446,28 @@ pub fn StrokeStyle::default() -> StrokeStyle {
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum LineCap {
   Butt
   Round
   Square
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum LineJoin {
   Miter
   Round
   Bevel
-} derive(Debug, Eq)
+}
 
 ///|
 /// Fill rule for paths and polygons
+#derive(Debug, Eq)
 pub(all) enum FillRule {
   NonZero // Default
   EvenOdd
-} derive(Debug, Eq)
+}
 
 ///|
 /// SVG node (element in the scene graph)
@@ -1036,6 +1045,7 @@ fn hit_test_recursive(
 
 ///|
 /// Easing functions for smooth animations
+#derive(Debug, Eq)
 pub(all) enum Easing {
   Linear
   EaseIn // Quadratic ease in
@@ -1044,7 +1054,7 @@ pub(all) enum Easing {
   EaseInCubic
   EaseOutCubic
   EaseInOutCubic
-} derive(Debug, Eq)
+}
 
 ///|
 /// Apply easing function to a normalized time (0.0 to 1.0)
@@ -1321,6 +1331,7 @@ pub(all) struct EventHandler {
 
 ///|
 /// Event types
+#derive(Debug, Eq)
 pub(all) enum EventType {
   Click
   MouseDown
@@ -1331,7 +1342,7 @@ pub(all) enum EventType {
   DragStart
   DragMove
   DragEnd
-} derive(Debug, Eq)
+}
 
 ///|
 /// Event listener entry
@@ -2196,6 +2207,7 @@ pub fn PathFollower::update(
 
 ///|
 /// CSS mix-blend-mode values
+#derive(Debug, Eq)
 pub(all) enum BlendMode {
   Normal
   Multiply
@@ -2213,14 +2225,15 @@ pub(all) enum BlendMode {
   Saturation
   ColorMode // 'color' in CSS
   Luminosity
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS isolation values
+#derive(Debug, Eq)
 pub(all) enum Isolation {
   Auto
   Isolate
-} derive(Debug, Eq)
+}
 
 ///|
 /// Blend two colors using the specified blend mode
@@ -3777,10 +3790,11 @@ pub(all) struct ClipPath {
 
 ///|
 /// Clip path units for coordinate system
+#derive(Debug, Eq)
 pub(all) enum ClipPathUnits {
   UserSpaceOnUse
   ObjectBoundingBox
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn ClipPath::new(id : String, shape : Shape) -> ClipPath {
@@ -3839,17 +3853,19 @@ pub fn ClipPathRegistry::get(self : ClipPathRegistry, id : String) -> ClipPath? 
 
 ///|
 /// Mask content units
+#derive(Debug, Eq)
 pub(all) enum MaskUnits {
   UserSpaceOnUse // Coordinates relative to current user space
   ObjectBoundingBox // Coordinates relative to bounding box (0-1)
-} derive(Debug, Eq)
+}
 
 ///|
 /// Mask type - how mask values are interpreted
+#derive(Debug, Eq)
 pub(all) enum MaskType {
   Luminance // Use luminance (brightness) as mask value
   Alpha // Use alpha channel as mask value
-} derive(Debug, Eq)
+}
 
 ///|
 /// Mask definition for transparency masking
@@ -4244,22 +4260,25 @@ pub(all) enum TextAnchor {
 
 ///|
 /// Writing mode (SVG 2.0)
+#derive(Debug, Eq)
 pub(all) enum WritingMode {
   HorizontalTB // Left to right, top to bottom (default)
   VerticalRL // Top to bottom, right to left (Japanese, Chinese)
   VerticalLR // Top to bottom, left to right
-} derive(Debug, Eq)
+}
 
 ///|
 /// Text orientation for vertical writing (SVG 2.0)
+#derive(Debug, Eq)
 pub(all) enum TextOrientation {
   Mixed // Upright for CJK, rotated for others (default)
   Upright // All characters upright
   Sideways // All characters rotated 90°
-} derive(Debug, Eq)
+}
 
 ///|
 /// White space handling (SVG 2.0)
+#derive(Debug, Eq)
 pub(all) enum WhiteSpace {
   Normal // Collapse whitespace, wrap at boundaries
   Pre // Preserve whitespace, no wrapping
@@ -4267,25 +4286,27 @@ pub(all) enum WhiteSpace {
   PreWrap // Preserve whitespace, wrap at boundaries
   PreLine // Collapse spaces, preserve newlines, wrap
   BreakSpaces // Like pre-wrap but break at any space
-} derive(Debug, Eq)
+}
 
 ///|
 /// Text overflow handling (SVG 2.0)
+#derive(Debug, Eq)
 pub(all) enum TextOverflow {
   Clip // Clip at boundary
   Ellipsis // Show "..." at overflow
   Custom(String) // Custom overflow indicator
-} derive(Debug, Eq)
+}
 
 ///|
 /// Text decoration style (SVG 2.0)
+#derive(Debug, Eq)
 pub(all) enum TextDecorationStyle {
   Solid
   Double
   Dotted
   Dashed
   Wavy
-} derive(Debug, Eq)
+}
 
 ///|
 /// Extended text decoration (SVG 2.0)
@@ -4303,17 +4324,19 @@ pub fn TextDecorationFull::default() -> TextDecorationFull {
 
 ///|
 /// Paint order items (SVG 2.0)
+#derive(Debug, Eq)
 pub(all) enum PaintOrderItem {
   Fill
   Stroke
   Markers
-} derive(Debug, Eq)
+}
 
 ///|
 /// Paint order specification (SVG 2.0)
+#derive(Debug, Eq)
 pub(all) struct PaintOrder {
   order : Array[PaintOrderItem]
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn PaintOrder::default() -> PaintOrder {
@@ -4335,12 +4358,13 @@ pub(all) enum DominantBaseline {
 
 ///|
 /// Text decoration
+#derive(Debug, Eq)
 pub(all) enum TextDecoration {
   NoDecoration
   Underline
   Overline
   LineThrough
-} derive(Debug, Eq)
+}
 
 ///|
 /// Font weight
@@ -4828,7 +4852,7 @@ fn hex_value(c : Char) -> Int? {
 fn decode_percent(s : String) -> String {
   let mut i = 0
   let len = s.length()
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   while i < len {
     let c = Int::unsafe_to_char(s[i].to_int())
     if c == '%' && i + 2 < len {
@@ -4854,7 +4878,7 @@ fn decode_percent(s : String) -> String {
 /// Get the href ID (strips leading #)
 pub fn UseElement::get_id(self : UseElement) -> String {
   if self.href.length() > 0 && self.href[0].unsafe_to_char() == '#' {
-    let buf = StringBuilder::new()
+    let buf = StringBuilder()
     for i in 1..<self.href.length() {
       buf.write_char(self.href[i].unsafe_to_char())
     }

@@ -163,7 +163,7 @@ fn SVGParser::expect_char(self : SVGParser, expected : Char) -> Bool {
 
 ///|
 fn SVGParser::read_until(self : SVGParser, stop : Char) -> String {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   while !self.is_end() && self.peek() != stop {
     buf.write_char(self.advance())
   }
@@ -172,7 +172,7 @@ fn SVGParser::read_until(self : SVGParser, stop : Char) -> String {
 
 ///|
 fn SVGParser::read_name(self : SVGParser) -> String {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   while !self.is_end() {
     let c = self.peek()
     if is_name_char(c) {
@@ -983,7 +983,7 @@ fn apply_paint_order_recursive(node : SVGNode, order : PaintOrder) -> Unit {
 ///|
 fn parse_style_pairs(value : String) -> Array[(String, String)] {
   let pairs : Array[(String, String)] = []
-  let mut buf = StringBuilder::new()
+  let mut buf = StringBuilder()
   for i in 0..<value.length() {
     let c = Int::unsafe_to_char(value[i].to_int())
     if c == ';' {
@@ -991,7 +991,7 @@ fn parse_style_pairs(value : String) -> Array[(String, String)] {
       if entry.length() > 0 {
         parse_style_entry(entry, pairs)
       }
-      buf = StringBuilder::new()
+      buf = StringBuilder()
     } else {
       buf.write_char(c)
     }
@@ -1058,13 +1058,13 @@ fn parse_url_ref(value : String) -> String? {
 ///|
 fn parse_number_list(value : String) -> Array[Double] {
   let nums : Array[Double] = []
-  let mut buf = StringBuilder::new()
+  let mut buf = StringBuilder()
   for i in 0..<value.length() {
     let c = Int::unsafe_to_char(value[i].to_int())
     if c == ' ' || c == ',' || c == '\n' || c == '\r' || c == '\t' {
       if buf.to_string().length() > 0 {
         nums.push(parse_number(buf.to_string()))
-        buf = StringBuilder::new()
+        buf = StringBuilder()
       }
     } else {
       buf.write_char(c)
@@ -1079,13 +1079,13 @@ fn parse_number_list(value : String) -> Array[Double] {
 ///|
 fn split_tokens(value : String) -> Array[String] {
   let tokens : Array[String] = []
-  let mut buf = StringBuilder::new()
+  let mut buf = StringBuilder()
   for i in 0..<value.length() {
     let c = Int::unsafe_to_char(value[i].to_int())
     if c == ' ' || c == '\n' || c == '\r' || c == '\t' {
       if buf.to_string().length() > 0 {
         tokens.push(buf.to_string())
-        buf = StringBuilder::new()
+        buf = StringBuilder()
       }
     } else {
       buf.write_char(c)
@@ -1434,7 +1434,7 @@ fn parse_use(
 fn decode_html_entities(value : String) -> String {
   let mut i = 0
   let len = value.length()
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   while i < len {
     let c = Int::unsafe_to_char(value[i].to_int())
     if c == '&' {
@@ -1506,7 +1506,7 @@ fn hex_value_local(c : Char) -> Int? {
 ///|
 fn decode_percent_local(value : String) -> String {
   let len = value.length()
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   let mut i = 0
   while i < len {
     let c = Int::unsafe_to_char(value[i].to_int())
@@ -1554,7 +1554,7 @@ fn is_base64_ws_local(c : Char) -> Bool {
 ///|
 fn decode_base64_local(value : String) -> String? {
   let len = value.length()
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   let mut q0 = 0
   let mut q1 = 0
   let mut q2 = 0
@@ -2850,7 +2850,7 @@ fn parse_rgb_color(value : String) -> Color {
 
 ///|
 fn build_substring(s : String, start : Int, end : Int) -> String {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for i in start..<end {
     buf.write_char(Int::unsafe_to_char(s[i].to_int()))
   }
@@ -2862,13 +2862,13 @@ fn parse_points(value : String) -> Array[(Double, Double)] {
   // Parse space/comma separated list of x,y pairs
   let result : Array[(Double, Double)] = []
   let nums : Array[Double] = []
-  let mut buf = StringBuilder::new()
+  let mut buf = StringBuilder()
   for i in 0..<value.length() {
     let c = Int::unsafe_to_char(value[i].to_int())
     if c == ' ' || c == ',' || c == '\n' || c == '\r' || c == '\t' {
       if buf.to_string().length() > 0 {
         nums.push(parse_number(buf.to_string()))
-        buf = StringBuilder::new()
+        buf = StringBuilder()
       }
     } else {
       buf.write_char(c)
@@ -2994,13 +2994,13 @@ pub fn parse_transform(value : String) -> Transform {
 ///|
 fn parse_transform_args(s : String) -> Array[Double] {
   let result : Array[Double] = []
-  let mut buf = StringBuilder::new()
+  let mut buf = StringBuilder()
   for i in 0..<s.length() {
     let c = Int::unsafe_to_char(s[i].to_int())
     if c == ' ' || c == ',' {
       if buf.to_string().length() > 0 {
         result.push(parse_number(buf.to_string()))
-        buf = StringBuilder::new()
+        buf = StringBuilder()
       }
     } else {
       buf.write_char(c)
