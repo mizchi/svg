@@ -1277,7 +1277,7 @@ fn render_pattern_fill(
 
 ///|
 fn build_substring_local(s : String, start : Int, end : Int) -> String {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   let mut i = start
   let len = s.length()
   while i < end && i < len {
@@ -1395,7 +1395,7 @@ fn parse_length_simple(s : String) -> Double {
 ///|
 fn replace_viewport_units(value : String, vw : Double, vh : Double) -> String {
   let len = value.length()
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   let mut i = 0
   while i < len {
     let c = char_at(value, i)
